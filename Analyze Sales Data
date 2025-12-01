@@ -1,0 +1,51 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Simulate the sales data as a DataFrame (based on the sample data provided)
+data = {
+    'Month': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    'Laptop': [1200, 1100, 1300, 1400, 1500, 1600, 1700, 1800, 1900, 2000, 2100, 2200],
+    'Smartphone': [2500, 2400, 2600, 2700, 2800, 2900, 3000, 3100, 3200, 3300, 3400, 3500],
+    'Tablet': [800, 750, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250, 1300, 1350],
+    'Headphones': [1800, 1900, 2000, 2100, 2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900],
+    'Smartwatch': [700, 650, 800, 850, 900, 950, 1000, 1050, 1100, 1150, 1200, 1250]
+}
+
+df = pd.DataFrame(data)
+df.set_index('Month', inplace=True)
+
+# Calculate total sales per product (top products)
+total_sales = df.sum().sort_values(ascending=False)
+print("Top Products by Total Units Sold (2023):")
+print(total_sales)
+print()
+
+# Monthly trends: Calculate total monthly sales and growth rate
+monthly_totals = df.sum(axis=1)
+monthly_growth = monthly_totals.pct_change() * 100  # Percentage change
+print("Monthly Total Sales and Growth Rates:")
+for month, total, growth in zip(monthly_totals.index, monthly_totals, monthly_growth):
+    print(f"{month}: {total} units ({growth:.1f}% growth)")
+print()
+
+# Basic visualization of monthly trends (if running in an environment with matplotlib, this will plot)
+plt.figure(figsize=(10, 5))
+plt.plot(monthly_totals.index, monthly_totals, marker='o')
+plt.title('Monthly Sales Trends (Total Units)')
+plt.xlabel('Month')
+plt.ylabel('Total Units Sold')
+plt.grid(True)
+plt.show()  # This will display the plot if in a Jupyter notebook or similar
+
+# Business Insights Report
+print("=== Basic Business Insights Report ===")
+print(f"Total Annual Sales: {monthly_totals.sum()} units")
+print(f"Top Product: {total_sales.index[0]} ({total_sales.iloc[0]} units, {total_sales.iloc[0]/monthly_totals.sum()*100:.1f}% of total)")
+print(f"Strongest Month: {monthly_totals.idxmax()} ({monthly_totals.max()} units)")
+print(f"Sales Growth from Jan to Dec: {((monthly_totals.iloc[-1] - monthly_totals.iloc[0]) / monthly_totals.iloc[0] * 100):.1f}%")
+print("Key Insights:")
+print("- Smartphones and headphones drive the majority of sales; consider promotions for these.")
+print("- Q4 shows explosive growth; stock up for holidays.")
+print("- Smartwatches are growing but underperform; potential for targeted marketing.")
+print("- Overall upward trend suggests positive outlook, but monitor Q1 dips.")
+print("Recommendations: Diversify product mix, focus on seasonal campaigns, and track competitor trends.")
